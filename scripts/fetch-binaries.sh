@@ -21,8 +21,8 @@ mkdir -p "$BIN" "$SOURCES"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
-YTDLP_VERSION="2026.10.21"
-YTDLP_SHA256="7a6fe71d7d680f1fb0ac18d4949873d77db2859e90017c0f44bd94b23be4ee40" # yt-dlp_macos
+YTDLP_VERSION="2026.12.12"
+YTDLP_SHA256="1f5896e8d8f6a29c97ce1b9831923284cbe852d086a52b9d7286065e5bbed619" # yt-dlp_macos
 DENO_VERSION="v2.9.8"
 DENO_SHA256="9f0bf660393da2eaff044cdc7444cb08c73f235849b61d224d825a194ce7c98e"   # deno-aarch64-apple-darwin.zip
 

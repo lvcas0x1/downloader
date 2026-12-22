@@ -7,7 +7,7 @@ Versions are pinned in `scripts/fetch-binaries.sh` and `scripts/build-ffmpeg.sh`
 
 | Component | Version | License | License texts |
 |---|---|---|---|
-| yt-dlp (`yt-dlp_macos`, unmodified official build) | 2026.10.21 | yt-dlp itself is Unlicense. The PyInstaller build also contains third-party code, including mutagen (GPL-2.0-or-later), so the build as a whole is GPL-3.0-or-later | `licenses/yt-dlp-LICENSE`, `licenses/yt-dlp-THIRD_PARTY_LICENSES.txt`, `licenses/GPL-3.0.txt` |
+| yt-dlp (`yt-dlp_macos`, unmodified official build) | 2026.12.12 | yt-dlp itself is Unlicense. The PyInstaller build also contains third-party code, including mutagen (GPL-2.0-or-later), so the build as a whole is GPL-3.0-or-later | `licenses/yt-dlp-LICENSE`, `licenses/yt-dlp-THIRD_PARTY_LICENSES.txt`, `licenses/GPL-3.0.txt` |
 | FFmpeg (`ffmpeg`, `ffprobe`), built from unmodified source by `scripts/build-ffmpeg.sh` | 9.0.2 | LGPL-2.1-or-later (no `--enable-gpl`, no `--enable-nonfree`) | `licenses/FFmpeg-COPYING.LGPLv2.1`, `licenses/FFmpeg-LICENSE.md` |
 | LAME (statically linked into `ffmpeg` and `ffprobe` for MP3 encoding) | 4.0 | LGPL-2.0-or-later (GNU Library General Public License version 2) | `licenses/LAME-COPYING` |
 | Deno (unmodified official build) | 2.9.8 | MIT | `licenses/Deno-LICENSE.md` |
