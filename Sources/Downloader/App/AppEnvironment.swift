@@ -58,6 +58,15 @@ final class AppEnvironment: ObservableObject {
     /// Move a history record back to Downloads and start it immediately (`download-history`).
     func redownload(_ record: HistoryRecord, mode: DownloadMode) {
         historyStore.remove(id: record.id)
+        enqueue(record, mode: mode)
+    }
+
+    /// Move every failed record back to Downloads, each in the mode it was first downloaded in.
+    func retryAllFailed() {
+        for record in historyStore.takeFailed() { enqueue(record, mode: record.mode ?? .video) }
+    }
+
+    private func enqueue(_ record: HistoryRecord, mode: DownloadMode) {
         let entry = MediaEntry(id: record.id.uuidString, title: record.title, url: record.sourceURL)
         queue.enqueue(entries: [entry], sourceURL: record.sourceURL, mode: mode)
     }

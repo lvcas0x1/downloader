@@ -41,6 +41,15 @@ public final class HistoryStore: ObservableObject {
         persist()
     }
 
+    /// Remove and return every failed record, newest first ("Retry all").
+    public func takeFailed() -> [HistoryRecord] {
+        let failed = records.filter { $0.outcome == .failed }.sorted { $0.timestamp > $1.timestamp }
+        guard !failed.isEmpty else { return [] }
+        records.removeAll { $0.outcome == .failed }
+        persist()
+        return failed
+    }
+
     /// Remove all records.
     public func clearAll() {
         records = []

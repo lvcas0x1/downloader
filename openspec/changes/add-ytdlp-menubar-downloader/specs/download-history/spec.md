@@ -69,6 +69,17 @@ only that entry.
 - **WHEN** the user presses Download or Audio on a failed history row
 - **THEN** it moves to the Downloads list and starts again as a new download attempt
 
+### Requirement: Retry All Failed
+
+The History tab SHALL show a "Retry all" button to the left of "Clear all",
+disabled when there are no failed records.
+
+#### Scenario: Retry all
+
+- **WHEN** the user presses "Retry all"
+- **THEN** every failed record moves to the Downloads list and starts in its original mode
+- **AND** completed records stay in History
+
 ### Requirement: Delete a History Record
 
 Each history row SHALL offer a delete action that removes only that record. The

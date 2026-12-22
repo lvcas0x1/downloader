@@ -115,6 +115,20 @@ public final class DownloadQueue: ObservableObject {
         if let task = tasks[item.id] { task.resume() } else { startTask(for: item) }
     }
 
+    /// Pause every running item and hold every queued one, so nothing starts in the freed slots.
+    public func pauseAll() {
+        // Queued items first: a running item's pause must not leave them startable.
+        for item in items where item.state == .queued { item.state = .paused }
+        for item in items where item.state == .running { tasks[item.id]?.pause() }
+    }
+
+    /// Put every paused item back in the queue; they start as the concurrency limit allows and
+    /// continue from their partial files.
+    public func resumeAll() {
+        for item in items where item.state == .paused { item.state = .queued }
+        schedule()
+    }
+
     /// Stop deletes partial files (via the task) and removes the row from the list.
     public func stop(_ item: DownloadItem) {
         if let task = tasks[item.id] {

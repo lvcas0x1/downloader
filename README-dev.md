@@ -51,7 +51,7 @@ xcodebuild test -project Downloader.xcodeproj -scheme DownloaderCore -destinatio
 
 ## Release
 
-`.github/workflows/release.yml` runs on every push to `main` that changes `Sources/`, `Tests/`, `Resources/`, `project.yml`, `scripts/`, or the workflow itself (and on manual dispatch). It installs XcodeGen, fetches yt-dlp and Deno, builds FFmpeg, runs the tests, imports the signing certificate, builds and signs the app, packages a DMG, writes the Sparkle update feed, publishes a GitHub release `v<version>` with the DMG, `appcast.xml`, and every file in `build/sources/` (the source of the bundled GPL/LGPL programs), and deletes all older releases and their tags.
+`.github/workflows/release.yml` runs only when started by hand (**Actions > Release > Run workflow**); a push does not start it. It installs XcodeGen, fetches yt-dlp and Deno, builds FFmpeg, runs the tests, imports the signing certificate, builds and signs the app, packages a DMG, writes the Sparkle update feed, publishes a GitHub release `v<version>` with the DMG, `appcast.xml`, and every file in `build/sources/` (the source of the bundled GPL/LGPL programs), and deletes all older releases and their tags.
 
 The version keeps `project.yml`'s `MARKETING_VERSION` major.minor and raises the patch (`scripts/next-version.sh`).
 

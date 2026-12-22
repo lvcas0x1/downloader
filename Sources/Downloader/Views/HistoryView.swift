@@ -1,8 +1,8 @@
 import SwiftUI
 import DownloaderCore
 
-/// History tab: per-row re-download (video / audio) and delete, plus bulk clear
-/// (`download-history`).
+/// History tab: per-row re-download (video / audio) and delete, plus bulk retry of
+/// failed records and bulk clear (`download-history`).
 struct HistoryView: View {
     @EnvironmentObject private var environment: AppEnvironment
     @State private var confirmingClear = false
@@ -31,8 +31,11 @@ struct HistoryView: View {
                 }
             }
             Divider()
-            HStack {
+            HStack(spacing: 6) {
                 Spacer()
+                ActionButton(title: "Retry all", systemImage: "arrow.clockwise") { environment.retryAllFailed() }
+                    .disabled(!records.contains { $0.outcome == .failed })
+                    .help("Download all failed items again")
                 ActionButton(title: "Clear all", systemImage: "trash") { confirmingClear = true }
                     .disabled(records.isEmpty)
             }

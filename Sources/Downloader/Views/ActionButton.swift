@@ -7,6 +7,7 @@ struct ActionButton: View {
     let title: String
     let systemImage: String
     var style: Style = .secondary
+    var height: CGFloat = 24
     let action: () -> Void
 
     @Environment(\.isEnabled) private var isEnabled
@@ -20,7 +21,7 @@ struct ActionButton: View {
             .font(.system(size: 13))
             .foregroundStyle(style == .primary ? Color.white : Color.primary)
             .padding(.horizontal, 9)
-            .frame(height: 24)
+            .frame(height: height)
             .background(background, in: RoundedRectangle(cornerRadius: 3))
             .opacity(isEnabled ? 1 : 0.45)
             .contentShape(Rectangle())

@@ -109,6 +109,31 @@ final class DownloadEngineTests: XCTestCase {
         XCTAssertTrue(runner.launches.allSatisfy { $0.arguments.contains("--continue") })
     }
 
+    func testPauseAllHoldsQueuedAndResumeAllHonorsLimit() throws {
+        try installBinaries()
+        let runner = FakeProcessRunner()
+        let queue = makeQueue(runner: runner, concurrency: 2, history: makeHistory())
+        queue.enqueue(entries: entries(4), sourceURL: "https://x/list")
+        queue.add(entries: entries(1), sourceURL: "https://x/0")
+        XCTAssertEqual(runner.launches.count, 2)
+
+        queue.pauseAll()
+        XCTAssertEqual(queue.items.map(\.state), [.paused, .paused, .paused, .paused, .ready])
+        XCTAssertEqual(runner.launches.count, 2, "queued items must not start in the freed slots")
+
+        queue.resumeAll()
+        XCTAssertEqual(queue.items.map(\.state), [.running, .running, .queued, .queued, .ready])
+        XCTAssertEqual(runner.launches.count, 4)
+
+        // The cancelled processes report their exit late; that must not fail the resumed items.
+        runner.complete(at: 0, success: false)
+        runner.complete(at: 1, success: false)
+        XCTAssertEqual(queue.items.count, 5)
+
+        runner.complete(at: 2, success: true)
+        XCTAssertEqual(queue.items.map(\.state), [.running, .running, .queued, .ready])
+    }
+
     func testCompletedAndFailedMoveToHistory() throws {
         try installBinaries()
         let runner = FakeProcessRunner()

@@ -92,6 +92,23 @@ and Audio; queued or running shows Pause and Stop; paused shows Resume and Stop.
 - **WHEN** the user resumes a paused download
 - **THEN** the transfer continues from the retained partial file rather than restarting from zero
 
+### Requirement: Pause All and Resume All
+
+The Downloads tab SHALL show a "Pause all" button to the right of Resolve,
+disabled when nothing is running or queued. When every active item is paused,
+the button SHALL become "Resume all".
+
+#### Scenario: Pause all
+
+- **WHEN** the user presses "Pause all"
+- **THEN** every running item is paused with its partial file retained
+- **AND** every queued item is paused, so none starts in the freed slots
+
+#### Scenario: Resume all
+
+- **WHEN** the user presses "Resume all"
+- **THEN** every paused item returns to the queue and starts as the concurrency limit allows
+
 ### Requirement: Stop Deletes Partial Files
 
 Stopping a download SHALL cancel it, delete any in-progress/partial file(s) for

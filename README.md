@@ -11,7 +11,7 @@ Downloader is a free, open-source macOS menu-bar app for downloading video and a
 - **Paste and resolve:** paste a URL to see the title, duration, and channel before downloading.
 - **Video or audio:** download the video, or extract the audio as MP3 (256 kbps).
 - **Playlists:** a playlist, channel, or collection lists every entry, with **Download all** and **Audio all**.
-- **Queue control:** pause, resume, and stop each download, with progress and speed. Stop deletes the partial files.
+- **Queue control:** pause, resume, and stop each download, with progress and speed. Stop deletes the partial files. **Pause all** and **Resume all** act on every active download.
 - **Parallel downloads** and an optional **speed limit**.
 - **History:** finished and failed downloads are kept (up to 1000 records), and each can be downloaded again.
 - **Browser cookies:** optionally use cookies from Safari, Chrome, Firefox, Edge, or Brave for content that needs a sign-in.
@@ -42,13 +42,13 @@ Click the menu-bar icon to show or hide the window. Right-click it for **Open Do
 
 1. Paste a URL into **Paste a URL…** and press Return or click **Resolve**.
 2. Click **Download** for the video, or **Audio** for an MP3. For a playlist, use **Download all** or **Audio all**, or pick single entries.
-3. While downloading, use **Pause**, **Resume**, or **Stop**. A paused download continues from where it stopped.
+3. While downloading, use **Pause**, **Resume**, or **Stop**. A paused download continues from where it stopped. **Pause all**, next to **Resolve**, pauses every running and waiting download, then changes to **Resume all**.
 
 Files are saved to `~/Downloads` by default, named `<title> [<id>].<ext>`. Existing files are never overwritten.
 
 ### History
 
-The **History** tab lists finished and failed downloads. Download an entry again with **Download** or **Audio**, remove one entry, or remove all with **Clear all**. Removing a record does not delete the downloaded file.
+The **History** tab lists finished and failed downloads. Download an entry again with **Download** or **Audio**, remove one entry, or remove all with **Clear all**. **Retry all** downloads every failed entry again, each in its original mode. Removing a record does not delete the downloaded file.
 
 ### Settings
 

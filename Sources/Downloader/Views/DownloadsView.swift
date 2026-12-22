@@ -63,9 +63,23 @@ private struct DownloadsContent: View {
                 .buttonStyle(.plain)
                 .keyboardShortcut(.defaultAction)
             }
+            pauseAllButton
         }
         .padding(.horizontal, 13)
         .padding(.vertical, 13)
+    }
+
+    /// Pauses everything running or waiting; once all of it is paused, resumes it instead.
+    @ViewBuilder
+    private var pauseAllButton: some View {
+        let hasActive = queue.items.contains { $0.state == .running || $0.state == .queued }
+        let hasPaused = queue.items.contains { $0.state == .paused }
+        if hasPaused && !hasActive {
+            ActionButton(title: "Resume all", systemImage: "play", height: 28) { queue.resumeAll() }
+        } else {
+            ActionButton(title: "Pause all", systemImage: "pause", height: 28) { queue.pauseAll() }
+                .disabled(!hasActive)
+        }
     }
 
     /// Inline validation / resolution errors; the list below stays visible.

@@ -28,7 +28,9 @@ struct DownloadRowView: View {
         case .queued:
             secondary("\(modeLabel) · Waiting…")
         case .running, .paused:
-            if let fraction = item.progress.fraction {
+            if item.state == .paused && item.progress.downloadedBytes == nil {
+                EmptyView() // paused before any data arrived: no bar to show
+            } else if let fraction = item.progress.fraction {
                 ProgressView(value: fraction).controlSize(.small)
             } else {
                 ProgressView(value: nil as Double?).controlSize(.small)
@@ -82,6 +84,7 @@ struct DownloadRowView: View {
 
     private var progressText: String {
         let p = item.progress
+        if item.state == .paused && p.downloadedBytes == nil { return "\(modeLabel) · Paused" }
         let amount = p.fraction.map { Format.percent($0) } ?? Format.bytes(p.downloadedBytes)
         if item.state == .paused { return "\(modeLabel) · Paused · \(amount)" }
         return "\(modeLabel) · \(amount) · \(Format.speed(p.speedBytesPerSecond))"
