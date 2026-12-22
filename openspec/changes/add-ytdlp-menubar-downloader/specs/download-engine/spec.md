@@ -134,6 +134,24 @@ partial files of parallel downloads.
 - **WHEN** two downloads run in parallel and the user stops one
 - **THEN** only the stopped download's partial files are deleted
 
+### Requirement: Clear All Downloads
+
+The Downloads tab SHALL show a "Clear all" button below the list whenever the
+list has rows. After a confirmation it SHALL remove every row in any state.
+Cleared items SHALL NOT be added to History, and finished files SHALL be kept.
+
+#### Scenario: Clear all
+
+- **WHEN** the user presses "Clear all" and confirms
+- **THEN** every active download is stopped and no queued item starts
+- **AND** the partial files of every cleared item are deleted
+- **AND** the Downloads list is empty
+
+#### Scenario: Cancel the confirmation
+
+- **WHEN** the user presses "Clear all" and cancels
+- **THEN** the list and its downloads are unchanged
+
 ### Requirement: Audio-Only Download
 
 The app SHALL offer an audio-only mode that downloads the media and converts it

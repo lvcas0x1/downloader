@@ -141,6 +141,23 @@ public final class DownloadQueue: ObservableObject {
         schedule()
     }
 
+    /// Empty the whole list: active downloads are stopped and every item's partial files are
+    /// deleted. Nothing goes to history, and finished files are kept.
+    public func clearAll() {
+        let (cleared, active) = (items, tasks)
+        // Empty the list first: stopping a task reschedules, which must not start a queued item.
+        items = []
+        tasks = [:]
+        for item in cleared {
+            if let task = active[item.id] {
+                task.stop()
+            } else {
+                item.state = .stopped
+                try? FileManager.default.removeItem(at: item.tempDirectory)
+            }
+        }
+    }
+
     /// Remove finished (completed/failed/stopped) items from the active list.
     public func clearFinished() {
         items.removeAll { [.completed, .failed, .stopped].contains($0.state) }

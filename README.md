@@ -43,6 +43,7 @@ Click the menu-bar icon to show or hide the window. Right-click it for **Open Do
 1. Paste a URL into **Paste a URL…** and press Return or click **Resolve**.
 2. Click **Download** for the video, or **Audio** for an MP3. For a playlist, use **Download all** or **Audio all**, or pick single entries.
 3. While downloading, use **Pause**, **Resume**, or **Stop**. A paused download continues from where it stopped. **Pause all**, next to **Resolve**, pauses every running and waiting download, then changes to **Resume all**.
+4. **Clear all**, below the list, removes every item after a confirmation. Unfinished downloads are stopped and their partial files deleted; finished files are kept.
 
 Files are saved to `~/Downloads` by default, named `<title> [<id>].<ext>`. Existing files are never overwritten.
 

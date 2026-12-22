@@ -16,6 +16,7 @@ private struct DownloadsContent: View {
     @EnvironmentObject private var environment: AppEnvironment
     @ObservedObject var intake: IntakeViewModel
     @ObservedObject var queue: DownloadQueue
+    @State private var confirmingClear = false
 
     var body: some View {
         VStack(spacing: 0) {
@@ -27,6 +28,12 @@ private struct DownloadsContent: View {
             } else {
                 list
             }
+        }
+        .confirmationDialog("Clear all downloads?", isPresented: $confirmingClear) {
+            Button("Clear all", role: .destructive) { queue.clearAll() }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("This removes all \(queue.items.count) items from the list. Unfinished downloads are stopped and their partial files deleted.")
         }
     }
 
@@ -112,14 +119,14 @@ private struct DownloadsContent: View {
         }
     }
 
-    /// Bulk actions for multi-entry (playlist/collection) results.
+    /// Clear all, plus bulk start for multi-entry (playlist/collection) results.
     @ViewBuilder
     private var bulkBar: some View {
         let ready = queue.items.filter { $0.state == .ready }
-        if ready.count > 1 {
-            Divider()
-            HStack(spacing: 6) {
-                Spacer()
+        Divider()
+        HStack(spacing: 6) {
+            Spacer()
+            if ready.count > 1 {
                 Text("\(ready.count) ready").foregroundStyle(.secondary)
                 ActionButton(title: "Download all", systemImage: "arrow.down.to.line", style: .primary) {
                     ready.forEach { queue.start($0, mode: .video) }
@@ -128,9 +135,10 @@ private struct DownloadsContent: View {
                     ready.forEach { queue.start($0, mode: .audio) }
                 }
             }
-            .padding(.horizontal, 13)
-            .padding(.vertical, 8)
+            ActionButton(title: "Clear all", systemImage: "trash") { confirmingClear = true }
         }
+        .padding(.horizontal, 13)
+        .padding(.vertical, 8)
     }
 
     private var emptyState: some View {

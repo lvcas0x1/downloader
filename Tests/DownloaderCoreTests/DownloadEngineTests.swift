@@ -134,6 +134,39 @@ final class DownloadEngineTests: XCTestCase {
         XCTAssertEqual(queue.items.map(\.state), [.running, .running, .queued, .ready])
     }
 
+    func testClearAllStopsEverythingAndDeletesPartials() throws {
+        try installBinaries()
+        let runner = FakeProcessRunner()
+        let history = makeHistory()
+        let queue = makeQueue(runner: runner, concurrency: 2, history: history)
+        queue.enqueue(entries: entries(4), sourceURL: "https://x/list")
+        queue.add(entries: entries(1), sourceURL: "https://x/0")
+        queue.pause(queue.items[0]) // the third item takes the freed slot
+        XCTAssertEqual(queue.items.map(\.state), [.paused, .running, .running, .queued, .ready])
+        XCTAssertEqual(runner.launches.count, 3)
+        let cleared = queue.items
+        for item in cleared {
+            try FileManager.default.createDirectory(at: item.tempDirectory, withIntermediateDirectories: true)
+            try Data("x".utf8).write(to: item.tempDirectory.appendingPathComponent("a.mp4.part"))
+        }
+        let finished = tempBundle.appendingPathComponent("finished.mp4")
+        try Data("x".utf8).write(to: finished)
+
+        queue.clearAll()
+        // The cancelled processes report their exit late; that must change nothing.
+        runner.complete(at: 1, success: true)
+        runner.complete(at: 2, success: false)
+
+        XCTAssertTrue(queue.items.isEmpty)
+        XCTAssertTrue(cleared.allSatisfy { $0.state == .stopped })
+        XCTAssertEqual(runner.launches.count, 3, "the queued item must not start while clearing")
+        for item in cleared {
+            XCTAssertFalse(FileManager.default.fileExists(atPath: item.tempDirectory.path))
+        }
+        XCTAssertTrue(FileManager.default.fileExists(atPath: finished.path))
+        XCTAssertTrue(history.records.isEmpty)
+    }
+
     func testCompletedAndFailedMoveToHistory() throws {
         try installBinaries()
         let runner = FakeProcessRunner()
